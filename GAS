@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login</title>
+  <style>
+    :root { --bg:#f5f7fb; --card:#fff; --accent:#2b6cb0; --error:#d9534f; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #e9eef8 0%, var(--bg) 100%);
+      height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+    .card {
+      background: var(--card);
+      padding: 28px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(20,30,60,0.08);
+      width: 320px;
+    }
+    h1 { margin: 0 0 16px 0; font-size: 20px; color:#1a202c;}
+    label { display:block; font-size:13px; margin-bottom:6px; color:#4a5568; }
+    input[type="text"], input[type="password"]{
+      width:100%;
+      padding: 10px 12px;
+      border-radius:6px;
+      border:1px solid #e2e8f0;
+      margin-bottom:12px;
+      box-sizing: border-box;
+      font-size:14px;
+    }
+    button {
+      width:100%;
+      padding: 10px;
+      border-radius:6px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .error {
+      color: var(--error);
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+    .muted { font-size:12px; color:#718096; margin-top:10px; text-align:center; }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <h1>Sign in</h1>
+    <form id="loginForm" autocomplete="off" novalidate>
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" required autofocus />
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required />
+
+      <button type="submit">Submit</button>
+
+      <div id="error" class="error" aria-live="polite"></div>
+      <div class="muted">Use username: <strong>karthik</strong> and password: <strong>karthik</strong></div>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('loginForm');
+      const errorEl = document.getElementById('error');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        errorEl.textContent = '';
+
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+
+        // Simple client-side check (for demo only)
+        if (username === 'karthik' && password === 'karthik') {
+          // store user (optional) and navigate
+          try { sessionStorage.setItem('user', username); } catch (err) { /* ignore */ }
+          window.location.href = 'welcome.html';
+        } else {
+          errorEl.textContent = 'Invalid username or password.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
